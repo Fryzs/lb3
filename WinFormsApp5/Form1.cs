@@ -5,6 +5,7 @@
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
         }
 
         // Edit Text — діалог налаштувань тексту.

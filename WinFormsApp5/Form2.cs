@@ -6,6 +6,7 @@
         public Form2()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             AcceptButton = button5;
             CancelButton = button6;
         }
