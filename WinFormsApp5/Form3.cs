@@ -1,32 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace WinFormsApp5
+﻿namespace WinFormsApp5
 {
+    /// <summary>Форма входу (навчальні дані: admin / admin).</summary>
     public partial class Form3 : Form
     {
+        private const string DemoLogin = "admin";
+        private const string DemoPassword = "admin";
+
         public Form3()
         {
             InitializeComponent();
+            AcceptButton = button1;
+            CancelButton = button2;
+
+            // Підказки замість тексту, який доводилось стирати вручну.
+            textBox1.Text = "";
+            textBox1.PlaceholderText = "Login";
+            textBox2.Text = "";
+            textBox2.PlaceholderText = "Password";
+            textBox2.UseSystemPasswordChar = true;
         }
+
+        public bool IsAuthenticated { get; private set; }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            button1.Tag = -1;
-            if (textBox1.Text == "admin" && textBox2.Text == "admin")
-            {
-                button1.Tag = 1;
-            }
-            else
+            IsAuthenticated = textBox1.Text == DemoLogin && textBox2.Text == DemoPassword;
+            button1.Tag = IsAuthenticated ? 1 : -1;
+            if (IsAuthenticated) return;
 
-                MessageBox.Show("Wrong info");
+            // Невірні дані: вікно лишається відкритим для повторної спроби.
+            MessageBox.Show(this, "Wrong info", "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            DialogResult = DialogResult.None;
+            textBox2.SelectAll();
+            textBox2.Focus();
         }
     }
 }

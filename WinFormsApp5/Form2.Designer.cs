@@ -95,7 +95,6 @@
             ExampleText.Size = new Size(69, 13);
             ExampleText.TabIndex = 4;
             ExampleText.Text = "ExampleText";
-            ExampleText.Click += label1_Click;
             // 
             // trackBar1
             // 
@@ -158,7 +157,7 @@
             button6.Name = "button6";
             button6.Size = new Size(75, 23);
             button6.TabIndex = 11;
-            button6.Text = "Cancle";
+            button6.Text = "Cancel";
             button6.UseVisualStyleBackColor = true;
             // 
             // Form2

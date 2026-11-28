@@ -1,8 +1,4 @@
-using Microsoft.VisualBasic.Logging;
-using System.Windows.Forms;
-using static System.Net.Mime.MediaTypeNames;
-
-namespace WinFormsApp5
+﻿namespace WinFormsApp5
 {
     public partial class Form1 : Form
     {
@@ -11,53 +7,39 @@ namespace WinFormsApp5
             InitializeComponent();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
+        // Edit Text — діалог налаштувань тексту.
         private void button1_Click(object sender, EventArgs e)
         {
-            Form2 form = new Form2();
-            form.ExampleText.ForeColor = Example.ForeColor;
-            form.ExampleText.Font = new System.Drawing.Font(Example.Font.FontFamily, Example.Size.Height, Example.Font.Style);
-            form.ShowDialog();
-           
-            if (form.DialogResult == DialogResult.OK)
-            {
-                Example.Font = new System.Drawing.Font(Example.Font.FontFamily, form.ExampleText.Size.Height, form.ExampleText.Font.Style);
-                Example.ForeColor = form.ExampleText.ForeColor;
-            }
-            if (Convert.ToInt32(form.button4.Tag) != 1)
-            {
-                Example.Visible = false;
-            }
-            else
-            {
-                Example.Visible = true;
-            }
+            using var form = new Form2();
+            form.LoadSettings(Example.Font, Example.ForeColor, Example.Visible);
+
+            // Налаштування застосовуються лише після OK. Раніше розмір шрифту брався
+            // з висоти мітки в пікселях, вибраний шрифт (Cambria тощо) не
+            // застосовувався, а видимість змінювалась навіть після "Cancel".
+            if (form.ShowDialog(this) != DialogResult.OK) return;
+
+            Example.Font = form.ExampleText.Font;
+            Example.ForeColor = form.ExampleText.ForeColor;
+            Example.Visible = form.ShowText;
         }
 
         private void loginToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form3 form3 = new Form3();
-            form3.ShowDialog();
-            if (form3.DialogResult == DialogResult.OK)
-            {
-                if (Convert.ToInt32(form3.button1.Tag) == 1)
-                {
-                    loginToolStripMenuItem.Visible = false;
-                    logoutToolStripMenuItem.Visible = true;
-                    EditText.Visible = true;
-                }
-            }
+            using var form3 = new Form3();
+            if (form3.ShowDialog(this) == DialogResult.OK && form3.IsAuthenticated)
+                SetLoggedIn(true);
         }
 
         private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            EditText.Visible = false;
-            loginToolStripMenuItem.Visible = true;
-            logoutToolStripMenuItem.Visible = false;
+            SetLoggedIn(false);
+        }
+
+        private void SetLoggedIn(bool loggedIn)
+        {
+            EditText.Visible = loggedIn;
+            loginToolStripMenuItem.Visible = !loggedIn;
+            logoutToolStripMenuItem.Visible = loggedIn;
         }
     }
 }

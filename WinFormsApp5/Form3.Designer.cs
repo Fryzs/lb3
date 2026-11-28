@@ -69,7 +69,7 @@
             button2.Name = "button2";
             button2.Size = new Size(75, 23);
             button2.TabIndex = 3;
-            button2.Text = "Cancle";
+            button2.Text = "Cancel";
             button2.UseVisualStyleBackColor = true;
             // 
             // Form3
